@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#213c31">
+<title>The Scenic Route | Trail Game</title><meta name="description" content="A one-player trail puzzle. Balance hiking distance against the beauty of the view and find your best route.">
+<style>
+@font-face{font-family:Instrument;src:url(assets/instrument.ttf)}@font-face{font-family:Instrument;src:url(assets/instrument-italic.ttf);font-style:italic}@font-face{font-family:DM;src:url(assets/dm.ttf);font-weight:100 900}
+*{box-sizing:border-box}body{margin:0;color:#233a2f;background:#f8f7ef;font:1rem/1.5 DM,Arial,sans-serif}button,select{font:inherit}a{color:inherit;text-underline-offset:.22em}:focus-visible{outline:3px solid #b57230;outline-offset:3px}.wrap{width:min(1140px,90%);margin:auto}header{border-bottom:1px solid #c4c9b6}.head{min-height:62px;display:flex;align-items:center;justify-content:space-between;gap:12px}.head nav{display:flex;gap:1.2rem}.head a{font-size:.9rem}.brand{font:1.65rem Instrument,Georgia,serif}.banner{background:linear-gradient(90deg,#162c23fa 7%,#1a3024eb 40%,#18291f44 100%),url(assets/fin.webp) center 49%/cover;color:white;padding:clamp(26px,3vw,43px) 0}.banner h1,h2{font-family:Instrument,Georgia,serif;font-weight:400}.banner h1{font-size:clamp(3.5rem,7vw,6.3rem);line-height:.95;letter-spacing:-.04em;margin:.55rem 0}.banner em{color:#e9bf8d}.banner p{margin:.7rem 0 0;max-width:47rem}.eyebrow,.small{font-size:.8rem;font-weight:650;letter-spacing:.1em;text-transform:uppercase}.board{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(270px,.85fr);gap:clamp(20px,4vw,52px);padding-block:2rem 3.5rem}.challenge{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem 1rem}.challenge label{font-weight:650}.challenge select{padding:.44rem 2.1rem .44rem .6rem;border:1px solid #9bab98;border-radius:3px;background-color:#fff;color:#233a2f}.note{margin:.65rem 0 1.3rem}.routes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}.trail{position:relative;display:flex;flex-direction:column;gap:.4rem;padding:1rem;text-align:left;min-height:132px;border:1px solid #bdc7b8;background:#fffef9;border-radius:3px;color:inherit;cursor:pointer}.trail:hover{border-color:#355e43}.trail[aria-pressed=true]{background:#dce9d4;border-color:#355d40;box-shadow:inset 0 0 0 1px #355d40}.trail:disabled{cursor:default}.trail .mark{position:absolute;right:.75rem;top:.55rem;font-size:1.25rem;color:#386245}.trail .kind{font-size:.78rem;color:#56684f;letter-spacing:.04em;padding-right:1rem}.trail strong{font:1.65rem/1.06 Instrument,Georgia,serif}.trail .value{margin-top:auto;font-size:.9rem;font-weight:600}.trip{background:#e9eddf;border:1px solid #c8d0bf;border-top:4px solid #3d6146;align-self:start;padding:1.35rem}.trip h2{font-size:2.6rem;line-height:1;margin:.45rem 0 1rem}.metrics{display:grid;grid-template-columns:1fr 1fr;border-block:1px solid #c1ccb8;padding:.65rem 0;gap:12px}.metrics b{display:block;font-size:1.35rem}.metrics span{font-size:.83rem}.meter{height:8px;background:#cbd5c2;border-radius:3px;margin:.8rem 0}.meter i{display:block;height:100%;width:0;background:#44694b;border-radius:inherit}.over{color:#853914}.over .meter i{background:#9a4d27}.status{min-height:1.5em;font-size:.9rem;margin:.65rem 0}.action{background:#234332;color:white;border:0;border-radius:3px;font-weight:650;padding:.68rem 1rem;cursor:pointer}.action:hover{background:#10291b}.action:disabled{background:#c2cab9;color:#435042;cursor:default}.result{font-size:.96rem;margin-bottom:.6rem}.result strong{display:block;font:1.75rem Instrument,Georgia,serif}.extra{margin-top:.8rem}.extra summary{cursor:pointer;text-decoration:underline}.extra p{margin:.4rem 0}.personal{font-size:.85rem;color:#475645;margin:1rem 0 0}.foot{border-top:1px solid #c5cbbd;padding:1rem 0 2rem;color:#4b5a4a;font-size:.85rem}button[hidden],div[hidden],details[hidden]{display:none}.skip{position:absolute;left:-10000px}.skip:focus{left:.5rem;top:.4rem;background:#fff;z-index:5}
+@media(max-width:760px){.board{grid-template-columns:1fr;padding-top:1.3rem}.trip{padding:1rem}.trail{min-height:120px}.banner{background-position:center}.board .note{margin-bottom:1rem}}@media(max-width:360px){.wrap{width:94%}.trail{padding:.65rem}.trail strong{font-size:1.4rem}}
+</style></head>
+<body><a class="skip" href="#board">Skip to game</a><header><div class="wrap head"><span class="brand">The Scenic Route</span><nav aria-label="Main navigation"><a href="scratch.html">Field notes</a><a href="index.html">Résumé</a></nav></div></header>
+<main><section class="banner"><div class="wrap"><p class="eyebrow">Single-player trail puzzle</p><h1>The Scenic <em>Route.</em></h1><p>How much walking is a view worth? Pick a set of round-trip hikes that earns the most view points within the day’s mileage budget. A shorter route wins a tie.</p></div></section>
+<div id="board" class="wrap board"><section aria-label="Choose your hikes"><div class="challenge"><label for="challenge">Choose a challenge</label><select id="challenge"><option value="0">Morning light</option><option value="1">Cloud shadows</option><option value="2">Golden hour</option></select></div><p class="note" id="brief"></p><div class="routes" id="routes"></div></section>
+<aside class="trip"><span class="small">Trip log</span><h2>Your route</h2><div id="gauge"><div class="metrics"><div><b id="miles">0 mi</b><span>Round-trip miles</span></div><div><b id="points">0</b><span>View points</span></div></div><div class="meter" aria-hidden="true"><i id="fill"></i></div></div><p id="status" class="status" role="status"></p><div id="result" class="result" aria-live="polite"></div><button type="button" id="finish" class="action" disabled>Hike this route</button><button type="button" id="retry" class="action" hidden>Try another route</button><details class="extra" id="solution" hidden><summary>See the best route</summary><p id="answer"></p></details><p class="personal" id="best"></p></aside></div>
+</main><footer class="foot"><div class="wrap">Fictional trails and game mileage. Landscape photography courtesy of the National Park Service.</div></footer>
+<script>
+'use strict';
+const hikes = [
+  {name:'Juniper Bend',type:'Canyon',distance:8,points:4},
+  {name:'Copper Window',type:'Arch',distance:16,points:8},
+  {name:'Ribbon Falls',type:'Canyon',distance:23,points:12},
+  {name:'Skyline Rim',type:'Overlook',distance:31,points:17},
+  {name:'Echo Alcove',type:'Arch',distance:35,points:19},
+  {name:'Sundown Point',type:'Overlook',distance:44,points:25}
+];
+const days = [
+  {name:'Morning light',budget:55,feature:'Arch',bonus:3},
+  {name:'Cloud shadows',budget:65,feature:'Canyon',bonus:4},
+  {name:'Golden hour',budget:76,feature:'Overlook',bonus:5}
+];
+const byId = id => document.getElementById(id);
+const buttons = [], selected = new Set();
+let day, finished = false;
+function miles(tenths){return (tenths/10).toFixed(1);}
+function value(hike){return hike.points + (hike.type === day.feature ? day.bonus : 0);}
+function total(indices){
+  let distance=0, points=0;
+  for(const index of indices){distance+=hikes[index].distance;points+=value(hikes[index]);}
+  return {distance,points};
+}
+function higher(a,b){return a.points>b.points || (a.points===b.points && a.distance<b.distance);}
+function optimum(){
+  let best={indices:[],points:0,distance:0};
+  for(let mask=1; mask<2**hikes.length; mask++){
+    const indices=hikes.map((_,i)=>i).filter(i=>(mask & (1<<i))!==0);
+    const score=total(indices);
+    if(score.distance<=day.budget && higher(score,best)) best={...score,indices};
+  }
+  return best;
+}
+function recordKey(){return 'scenic-route-v1-'+day.name;}
+function getRecord(){
+  try {
+    const score=JSON.parse(localStorage.getItem(recordKey()));
+    if(score && Number.isInteger(score.points) && Number.isInteger(score.distance)) return score;
+  }catch{}
+  return null;
+}
+function showBest(){
+  const best=getRecord();
+  byId('best').textContent=best?'Personal best: '+best.points+' points in '+miles(best.distance)+' mi.':'';
+}
+function update(){
+  const score=total(selected), remaining=day.budget-score.distance;
+  buttons.forEach((button,i)=>{
+    button.setAttribute('aria-pressed',String(selected.has(i)));
+    button.querySelector('.mark').textContent=selected.has(i)?'✓':'+';
+    button.disabled=finished;
+  });
+  byId('miles').textContent=miles(score.distance)+' mi';
+  byId('points').textContent=score.points;
+  byId('fill').style.width=Math.min(100,score.distance/day.budget*100)+'%';
+  byId('gauge').classList.toggle('over',remaining<0);
+  byId('status').textContent=remaining<0?'Over budget by '+miles(-remaining)+' mi. Remove a hike to finish.':miles(remaining)+' mi left of '+miles(day.budget)+' mi.';
+  byId('finish').disabled=finished || remaining<0 || selected.size===0;
+  byId('finish').hidden=finished;byId('retry').hidden=!finished;
+}
+function reset(){
+  selected.clear();finished=false;
+  byId('result').replaceChildren();byId('solution').hidden=true;byId('solution').open=false;
+  update();showBest();
+}
+function changeDay(){
+  day=days[Number(byId('challenge').value)];
+  byId('brief').textContent=day.name+' gives each '+day.feature.toLowerCase()+' hike '+day.bonus+' extra view points. The scores below include the bonus. Your budget is '+miles(day.budget)+' miles.';
+  byId('routes').replaceChildren();buttons.length=0;
+  hikes.forEach((hike,i)=>{
+    const button=document.createElement('button');button.type='button';button.className='trail';
+    const mark=document.createElement('span');mark.className='mark';mark.setAttribute('aria-hidden','true');
+    const kind=document.createElement('span');kind.className='kind';kind.textContent=hike.type+(hike.type===day.feature?' · light bonus':'');
+    const name=document.createElement('strong');name.textContent=hike.name;
+    const stats=document.createElement('span');stats.className='value';stats.textContent=miles(hike.distance)+' mi · '+value(hike)+' view pts';
+    button.append(mark,kind,name,stats);
+    button.addEventListener('click',()=>{if(selected.has(i))selected.delete(i);else selected.add(i);update();});
+    byId('routes').append(button);buttons.push(button);
+  });
+  reset();
+}
+function finish(){
+  const score=total(selected);
+  if(finished || !selected.size || score.distance>day.budget)return;
+  finished=true;const best=optimum(), gap=best.points-score.points;
+  const title=document.createElement('strong');
+  title.textContent=gap>0?'A view worth the walk.':score.distance===best.distance?'Perfect route!':'Top view score!';
+  const message=gap>0?'You earned '+score.points+' of '+best.points+' possible points. Can you find the extra '+gap+'?':score.distance===best.distance?'You found the highest view score at the shortest possible distance.':'The same view score is possible in '+miles(best.distance)+' miles.';
+  byId('result').replaceChildren(title,document.createTextNode(message));
+  byId('answer').textContent=best.indices.map(i=>hikes[i].name).join(' + ')+' earns '+best.points+' points in '+miles(best.distance)+' miles.';
+  byId('solution').hidden=false;
+  const previous=getRecord();
+  if(!previous || higher(score,previous)){try{localStorage.setItem(recordKey(),JSON.stringify(score));}catch{}}
+  showBest();update();byId('retry').focus();
+}
+byId('challenge').addEventListener('change',changeDay);
+byId('finish').addEventListener('click',finish);
+byId('retry').addEventListener('click',()=>{reset();buttons[0].focus();});
+changeDay();
+</script><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a671d5a1adeafa0d',t:'MTc5Njc5NjQ5OA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a671d5a1adeafa0d',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body></html>
